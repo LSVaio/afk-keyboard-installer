@@ -1,0 +1,26 @@
+{
+  "name": "AFK-Keyboard",
+  "version": "1.14.1",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "esp32_bootloader.bin", "offset": 4096 },
+        { "path": "esp32_partitions.bin", "offset": 32768 },
+        { "path": "boot_app0.bin", "offset": 57344 },
+        { "path": "esp32_app.bin", "offset": 65536 }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "s3_bootloader.bin", "offset": 0 },
+        { "path": "s3_partitions.bin", "offset": 32768 },
+        { "path": "boot_app0.bin", "offset": 57344 },
+        { "path": "s3_app.bin", "offset": 65536 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFK-Keyboard Installer</title>
+<!-- ESP Web Tools (esphome), feste Version -->
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+<style>
+  :root { --bg:#111; --card:#1c1c1c; --line:#333; --text:#eee; --muted:#aaa; --accent:#2d6cdf; --ok:#4cd964; --warn:#f0ad4e; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; background: var(--bg); color: var(--text); line-height: 1.5; }
+  h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; }
+  .install { text-align: center; padding: 22px 14px; }
+  button.go { padding: 12px 22px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font-size: 1.05rem; cursor: pointer; }
+  button.go:hover { filter: brightness(1.1); }
+  .ver { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .msg { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--warn); color: var(--warn); }
+  ol, ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  code { background: #000; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>AFK-Keyboard Installer</h1>
+<p class="sub">Firmware direkt aus dem Browser auf ESP32-WROOM-32 oder ESP32-S3 flashen. Der Chip wird automatisch erkannt.</p>
+
+<div class="card install">
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate" class="go">AFK-Keyboard installieren</button>
+    <div slot="unsupported" class="msg">Dein Browser unterst&uuml;tzt kein Web Serial. Bitte <b>Chrome</b> oder <b>Edge</b> am PC verwenden (nicht Firefox, Safari oder Handy).</div>
+    <div slot="not-allowed" class="msg">Die Installation funktioniert nur &uuml;ber <b>https://</b> (z.&nbsp;B. GitHub Pages) oder <b>http://localhost</b>.</div>
+  </esp-web-install-button>
+  <div class="ver" id="ver">Firmware-Version: lade&hellip;</div>
+</div>
+
+<div class="card">
+  <h2>So geht's</h2>
+  <ol>
+    <li>Board per USB-Kabel am PC anschlie&szlig;en (ein Kabel mit Datenleitungen, kein reines Ladekabel).
+      <ul>
+        <li><b>ESP32-WROOM-32:</b> die einzige Micro-USB-Buchse.</li>
+        <li><b>ESP32-S3-DevKitC-1:</b> die Buchse mit der Aufschrift <b>UART</b> (bei manchen Boards &bdquo;COM&ldquo;).</li>
+      </ul>
+    </li>
+    <li>Auf <b>AFK-Keyboard installieren</b> klicken und den COM-Port des Boards ausw&auml;hlen.</li>
+    <li>Gefragt wird, ob das Ger&auml;t gel&ouml;scht werden soll:
+      <ul>
+        <li><b>Nicht l&ouml;schen</b> (normales Update): WLAN und Tasten-Einstellungen bleiben erhalten.</li>
+        <li><b>L&ouml;schen</b>: bei der Erstinstallation, beim Wechsel des Partitionsschemas oder wenn etwas klemmt. Danach ist alles zur&uuml;ckgesetzt.</li>
+      </ul>
+    </li>
+    <li>Warten, bis &bdquo;Installation abgeschlossen&ldquo; erscheint, dann am Board <b>RST/EN</b> dr&uuml;cken.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Nach der Installation</h2>
+  <ul>
+    <li>Nach dem L&ouml;schen (oder beim ersten Mal) &ouml;ffnet das Keyboard ein eigenes WLAN <b>AFK-Keyboard-Setup</b>. Damit verbinden und <code>http://192.168.4.1</code> aufrufen, dort das Heim-WLAN eintragen.</li>
+    <li>Danach erreichbar unter <code>http://afk-keyboard.local</code> oder der IP aus dem Router.</li>
+    <li>Weitere Updates gehen auch &uuml;ber das Webinterface des Keyboards (OTA) mit der Datei <code>AFK_Keyboard.ino.bin</code>.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Wenn es nicht klappt</h2>
+  <table>
+    <tr><th>Problem</th><th>L&ouml;sung</th></tr>
+    <tr><td>Kein COM-Port in der Liste</td><td>Anderes USB-Kabel probieren. Ggf. USB-Treiber installieren (CP210x oder CH340/CH343, je nach Board).</td></tr>
+    <tr><td>&bdquo;Failed to connect&ldquo;</td><td><b>BOOT</b> gedr&uuml;ckt halten, <b>RST/EN</b> kurz dr&uuml;cken, BOOT loslassen, erneut installieren.</td></tr>
+    <tr><td>Port belegt</td><td>Seriellen Monitor der Arduino IDE und andere Programme schlie&szlig;en, die den Port nutzen.</td></tr>
+    <tr><td>Keyboard startet nach Update nicht richtig</td><td>Noch einmal installieren und dabei <b>L&ouml;schen</b> w&auml;hlen.</td></tr>
+  </table>
+</div>
+
+<p><small>Technik: <a href="https://github.com/esphome/esp-web-tools" style="color:#7aa7ff">ESP Web Tools</a>. Es wird nichts auf dem PC installiert.</small></p>
+
+<script>
+  fetch('manifest.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(m => { document.getElementById('ver').textContent = 'Firmware-Version: ' + m.version + ' (ESP32-WROOM-32 und ESP32-S3)'; })
+    .catch(() => { document.getElementById('ver').textContent = 'manifest.json nicht gefunden'; });
+</script>
+</body>
+</html>
